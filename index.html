@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>家庭体重管理</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>🏠 家庭体重管理看板</h1>
+      <p>支持历史数据导入、成员趋势分析、家庭总览可视化。</p>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>1) 导入历史数据</h2>
+        <p>CSV 列名要求：<code>date,name,weight</code>（支持 <code>YYYY-MM-DD</code> / <code>YYYY/M/D</code>）。</p>
+        <div class="import-row">
+          <input id="csvInput" type="file" accept=".csv,text/csv" />
+          <button id="loadDemoBtn" type="button">加载示例数据</button>
+          <button id="clearBtn" type="button" class="danger">清空数据</button>
+        </div>
+        <p class="hint">数据会自动保存到浏览器本地（localStorage）。</p>
+        <div id="importSummary" class="summary-box"></div>
+      </section>
+
+      <section class="card">
+        <h2>2) 成员信息可视化与分析</h2>
+        <div class="controls">
+          <label for="memberSelect">选择成员：</label>
+          <select id="memberSelect"></select>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="memberChart"></canvas>
+        </div>
+        <div id="memberStats" class="stats-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>3) 家庭总信息可视化</h2>
+        <div class="chart-wrap">
+          <canvas id="overallChart"></canvas>
+        </div>
+        <div id="overallStats" class="stats-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>4) 成员对比（最新一次）</h2>
+        <div class="chart-wrap small">
+          <canvas id="memberCompareChart"></canvas>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>5) 原始记录</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>成员</th>
+                <th>体重 (kg)</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
